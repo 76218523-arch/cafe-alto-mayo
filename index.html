@@ -1,67 +1,255 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Café Alto Mayo | Café y tradición</title>
   <meta name="description" content="Descubre la carta y los sabores del Café Alto Mayo.">
+
   <style>
-    :root{--cafe:#4b2e20;--crema:#fff8ed;--verde:#365b43;--oro:#d69a3a}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--crema);color:#30251d;line-height:1.6}
-    header{background:linear-gradient(135deg,#3a2418,#68452d);color:#fff;text-align:center;padding:3rem 1rem}
-    .logo{font-size:clamp(2rem,6vw,3.6rem);margin:0;animation:aparece 1.2s ease-out both}
-    header p{margin:.5rem auto 0;max-width:650px}
-    @keyframes aparece{from{opacity:0;transform:translateY(-30px) scale(.8)}to{opacity:1;transform:none}}
-    @media(prefers-reduced-motion:reduce){.logo{animation:none}}
-    nav{background:#fff;position:sticky;top:0;padding:.75rem;text-align:center;box-shadow:0 2px 8px #0001}
-    nav a{color:var(--cafe);font-weight:bold;text-decoration:none;margin:0 .7rem}
-    main{max-width:1000px;margin:auto;padding:2rem 1rem}
-    section{margin:2.5rem 0}
-    h2{color:var(--cafe);font-size:2rem}
-    .intro{text-align:center}
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
-    .card{background:#fff;border-radius:14px;padding:1.25rem;box-shadow:0 4px 14px #4b2e2012}
-    .price{color:var(--verde);font-weight:bold;font-size:1.2rem}
-    .photo-note{border:2px dashed #b99b7c;border-radius:12px;padding:1.5rem;text-align:center;background:#fff}
-    .wsp{display:inline-block;padding:12px 20px;border-radius:24px;background:#25d366;color:#fff;text-decoration:none;font-weight:bold}
-    footer{background:#3a2418;color:#fff;text-align:center;padding:1.5rem}
-    @media(max-width:480px){nav a{display:inline-block;margin:.25rem .4rem}main{padding:1.25rem .85rem}}
+    :root {
+      --cafe: #4b2e20;
+      --crema: #fff8ed;
+      --verde: #365b43;
+      --oro: #d69a3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--crema);
+      color: #30251d;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3a2418, #68452d);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .logo {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      margin: 0;
+      animation: aparece 1.2s ease-out both;
+    }
+
+    header p {
+      margin: .5rem auto 0;
+      max-width: 650px;
+    }
+
+    @keyframes aparece {
+      from {
+        opacity: 0;
+        transform: translateY(-30px) scale(.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo {
+        animation: none;
+      }
+    }
+
+    nav {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      padding: .75rem;
+      text-align: center;
+      box-shadow: 0 2px 8px #0001;
+    }
+
+    nav a {
+      color: var(--cafe);
+      font-weight: bold;
+      text-decoration: none;
+      margin: 0 .7rem;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+
+    section {
+      margin: 2.5rem 0;
+    }
+
+    h2 {
+      color: var(--cafe);
+      font-size: 2rem;
+    }
+
+    .intro {
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 14px #4b2e2012;
+    }
+
+    .price {
+      color: var(--verde);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .foto-cafe {
+      display: block;
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      margin: 1rem auto;
+      border-radius: 12px;
+    }
+
+    .wsp {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 24px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #3a2418;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    @media (max-width: 480px) {
+      nav a {
+        display: inline-block;
+        margin: .25rem .4rem;
+      }
+
+      main {
+        padding: 1.25rem .85rem;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <h1 class="logo">☕ Café Alto Mayo</h1>
     <p>Café, aroma y tradición de nuestra tierra.</p>
   </header>
+
   <nav aria-label="Navegación principal">
-    <a href="#nosotros">Nosotros</a><a href="#carta">Nuestra carta</a><a href="#visitanos">Contacto</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#carta">Nuestra carta</a>
+    <a href="#visitanos">Contacto</a>
   </nav>
+
   <main>
+
     <section id="nosotros" class="intro">
       <h2>Un momento para disfrutar</h2>
-      <p>Te invitamos a disfrutar bebidas preparadas con cariño, inspiradas en el sabor y la calidez de Alto Mayo.</p>
+      <p>
+        Te invitamos a disfrutar bebidas preparadas con cariño,
+        inspiradas en el sabor y la calidez de Alto Mayo.
+      </p>
     </section>
+
     <section id="carta">
       <h2>Nuestra carta</h2>
+
       <div class="cards">
-        <article class="card"><h3>Café pasado</h3><p>Café aromático preparado al estilo tradicional.</p><p class="price">S/ 5.00</p></article>
-        <article class="card"><h3>Capuchino</h3><p>Espresso con leche cremosa y espuma suave.</p><p class="price">S/ 8.00</p></article>
-        <article class="card"><h3>Chocolate caliente</h3><p>Bebida de cacao, ideal para acompañar.</p><p class="price">S/ 7.00</p></article>
-        <article class="card"><h3>Empanada regional</h3><p>Un acompañamiento delicioso para tu café.</p><p class="price">S/ 4.50</p></article>
+
+        <article class="card">
+          <h3>Café pasado</h3>
+          <p>Café aromático preparado al estilo tradicional.</p>
+          <p class="price">S/ 5.00</p>
+        </article>
+
+        <article class="card">
+          <h3>Capuchino</h3>
+          <p>Espresso con leche cremosa y espuma suave.</p>
+          <p class="price">S/ 8.00</p>
+        </article>
+
+        <article class="card">
+          <h3>Chocolate caliente</h3>
+          <p>Bebida de cacao, ideal para acompañar.</p>
+          <p class="price">S/ 7.00</p>
+        </article>
+
+        <article class="card">
+          <h3>Empanada regional</h3>
+          <p>Un acompañamiento delicioso para tu café.</p>
+          <p class="price">S/ 4.50</p>
+        </article>
+
       </div>
     </section>
-    <section>
+
+    <section id="fotografia">
       <h2>Un sabor que inspira</h2>
-      <div class="photo-note"><strong>En este espacio agregaremos tu fotografía real del café.</strong><br>Después la convertiremos a WebP y mediremos el rendimiento con PageSpeed.</div>
+
+      <img
+        class="foto-cafe"
+        src="capuchino.webp"
+        alt="Fotografía del capuchino del Café Alto Mayo"
+        width="600"
+        height="400"
+      >
     </section>
+
     <section id="visitanos" class="intro">
       <h2>¿Se te antojó?</h2>
       <p>Escríbenos para consultar la carta.</p>
-      <a class="wsp" href="https://wa.me/51XXXXXXXXX?text=Hola%2C%20quiero%20pedir" target="_blank" rel="noopener">Pide por WhatsApp</a>
-      <p><small>Enlace de demostración con número ficticio, no contiene datos personales.</small></p>
+
+      <a
+        class="wsp"
+        href="https://wa.me/51904888946?text=Hola%2C%20quiero%20pedir"
+        target="_blank"
+        rel="noopener"
+      >
+        Pide por WhatsApp
+      </a>
+
+      <p>
+        <small>
+          Enlace de demostración con número ficticio.
+        </small>
+      </p>
     </section>
+
   </main>
-  <footer><p>© Café Alto Mayo · Una pausa con sabor regional</p></footer>
+
+  <footer>
+    <p>© Café Alto Mayo · Una pausa con sabor regional</p>
+  </footer>
+
 </body>
 </html>
+```
